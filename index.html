@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add a New Task</h2>
+<form action="{{ url_for('add') }}" method="POST">
+    <input type="text" name="title" placeholder="Enter task" required>
+    <button type="submit">Add Task</button>
+</form>
+
+<h2>Tasks</h2>
+<ul>
+    {% for task in tasks %}
+        <li>
+            <span>
+                {% if task.completed %}
+                    <s>{{ task.title }}</s>
+                {% else %}
+                    {{ task.title }}
+                {% endif %}
+            </span>
+            <span>
+                <a href="{{ url_for('toggle', task_id=task.id) }}">
+                    {% if task.completed %}Undo{% else %}Done{% endif %}
+                </a>
+                <a href="{{ url_for('delete', task_id=task.id) }}" style="color:red;">Delete</a>
+            </span>
+        </li>
+    {% else %}
+        <li>No tasks yet!</li>
+    {% endfor %}
+</ul>
+{% endblock %}
